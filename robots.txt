@@ -1,1 +1,2 @@
+Sitemap: https://ajeetchoubey.github.io/sitemap.xml
 Sitemap: https://ajeetchoubey.github.io/inkflow/sitemap.xml
