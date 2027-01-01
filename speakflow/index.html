@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101113">
+<link rel="canonical" href="https://ajeetchoubey.github.io/speakflow/">
+<title>SpeakFlow — Voice-following teleprompter</title>
+<meta name="description" content="Read a script at your own pace with a voice-following teleprompter. Rehearse in English or Hindi, mirror text, and adjust scrolling speed on your device.">
+<link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./studio.css">
+</head>
+<body>
+<header>
+  <div class="brand"><img src="mark.svg" width="33" height="33" alt="">SpeakFlow</div>
+  <button id="title" title="Edit script"><span id="name"></span><i data-icon="edit"></i></button>
+  <div class="tools">
+    <button id="keys" title="Keyboard shortcuts" aria-label="Keyboard shortcuts"><i data-icon="keys"></i></button>
+    <button id="edit"><i data-icon="file"></i>Edit script</button>
+    <button id="full" title="Full screen (F)" aria-label="Full screen"><i data-icon="full"></i></button>
+  </div>
+</header>
+<main id="stage" aria-label="Teleprompter">
+  <div id="guide" aria-hidden="true"><b></b><b></b></div>
+  <article id="copy" aria-label="Script"></article>
+</main>
+<div id="message" role="status" hidden></div>
+<footer>
+  <div id="details">
+    <div id="live"><i data-icon="mic"></i><span id="state">Voice ready</span><div id="meter" hidden></div></div>
+    <div id="meta"><span id="wordCount"></span><span id="marked" hidden></span></div>
+  </div>
+  <input type="range" id="progress" min="0" max="1" value="0" aria-label="Script position">
+  <div class="dock">
+    <div class="left">
+      <button id="mode" class="pill" aria-label="Change scrolling mode"><i data-icon="mic"></i><span>Voice follow</span><i data-icon="down"></i></button>
+      <button id="language" title="Speech language">English</button>
+    </div>
+    <div class="playback">
+      <button id="restart" title="Start over (Home)" aria-label="Start over"><i data-icon="reset"></i></button>
+      <button id="play" aria-label="Start" title="Start (Space)"><i data-icon="play"></i><span>Start</span></button>
+      <div id="timer">00:00</div>
+    </div>
+    <div class="right">
+      <div id="sizes"><button id="minus" aria-label="Smaller text">A−</button><output id="size"></output><button id="plus" aria-label="Larger text">A+</button></div>
+      <button id="mirror" aria-label="Mirror text" title="Mirror text (M)" aria-pressed="false"><i data-icon="mirror"></i></button>
+      <button id="settings" aria-label="Settings" title="Settings"><i data-icon="settings"></i></button>
+    </div>
+  </div>
+</footer>
+<dialog id="editor" aria-labelledby="scriptTitle">
+ <div class="row"><h2 id="scriptTitle">Edit script</h2><button data-close aria-label="Close editor"><i data-icon="x"></i></button></div>
+ <label for="draftTitle">Title</label><input id="draftTitle" maxlength="70">
+ <div class="row"><label for="draft">Script</label><div id="demo"><button id="english">English example</button><button id="hindi" lang="hi">हिंदी</button></div></div>
+ <textarea id="draft" maxlength="50000" placeholder="Paste your script here…" spellcheck="true"></textarea>
+ <div class="row"><small id="draftCount"></small><button id="import"><i data-icon="file"></i>Import .txt</button><input type="file" accept=".txt,text/plain" hidden id="file"></div>
+ <div class="row foot"><small id="localNote">Saved only in this browser.</small><button id="save" class="primary">Use script</button></div>
+</dialog>
+<dialog id="prefs" aria-labelledby="prefsTitle">
+ <div class="row"><h2 id="prefsTitle">Reader settings</h2><button data-close aria-label="Close settings"><i data-icon="x"></i></button></div>
+ <div class="row modes"><button id="voice"><i data-icon="mic"></i>Voice follow</button><button id="auto"><i data-icon="speed"></i>Auto scroll</button></div>
+ <div id="voicePanel">
+  <label class="row">Speech language<select id="lang"><option value="en">English</option><option value="hi">Hindi</option></select></label>
+  <p>TinyASR follows your voice on this device. The first session downloads about 36 MB. Audio stays in memory and is discarded after recognition.</p>
+  <label class="row">Mark possible misreads<input type="checkbox" id="flag"></label>
+ </div>
+ <div id="autoPanel" hidden><label for="wpm" class="row">Reading speed<output id="rate"></output></label><input id="wpm" type="range" min="60" max="300" step="5"></div>
+ <label for="font" class="row">Text size<output id="pts"></output></label><input id="font" type="range" min="24" max="96" step="2">
+ <label for="focus" class="row">Reading line<output id="fp"></output></label><input id="focus" type="range" min="18" max="68" step="2">
+ <label class="row">Mirror text<input type="checkbox" id="flip"></label>
+ <div class="row foot"><button id="defaults">Reset settings</button><button class="primary" data-close>Done</button></div>
+</dialog>
+<dialog id="help" aria-labelledby="helpTitle">
+ <div class="row"><h2 id="helpTitle">Keyboard shortcuts</h2><button data-close aria-label="Close help"><i data-icon="x"></i></button></div>
+ <dl><dt>Start or pause</dt><dd>Space</dd><dt>Previous or next line</dt><dd>↑ ↓</dd><dt>Move one word</dt><dd>← →</dd><dt>Start over</dt><dd>Home</dd><dt>Full screen</dt><dd>F</dd><dt>Mirror text</dt><dd>M</dd><dt>Change text size</dt><dd>− +</dd></dl>
+ <p>Tap a word to jump to it. Amber underlines indicate possible differences between your speech and the script. Recognition can make mistakes.</p>
+ <small><a href="tinyasr-license.txt">TinyASR</a> · <a href="silero-license.txt">Silero VAD</a> · <a href="dm-sans-license.txt">DM Sans</a></small>
+</dialog>
+<script type="module" src="./app.js"></script></body></html>

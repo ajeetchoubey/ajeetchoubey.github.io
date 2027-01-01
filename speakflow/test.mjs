@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {follower} from './follow.js';
+const run=(text,offset)=>{const f=follower(text.split(' '),offset);return heard=>f(heard.split(' '))};
+const a=run('A little light can make a big difference. The next chapter takes us further.');
+assert.equal(a('a little light').cursor,3);
+assert.equal(a('a little light').cursor,3);
+assert.equal(a('a little light can make a big difference a little light').cursor,3);
+assert.equal(a('a little light the next chapter').cursor,11);
+assert.equal(a('a little light can make').cursor,5);
+assert.deepEqual([...a('a little light can make a difference').flags],[6]);
+assert.deepEqual([...a('a little light can make a big difference').flags],[]);
+assert.equal(run('आज हम हिंदी में बात करेंगे।')('आज हम हिंदी में').cursor,4);
+assert.equal(run('Here are some words',2)('some words.').cursor,4);
+assert.equal(run('never drop a word')('whatever else').cursor,0);
+assert.equal(run('a gentle breeze')('a gentil breeze').cursor,3);
+console.log('Follow, partial revision, repetition, skip, correction and Hindi tests passed');
